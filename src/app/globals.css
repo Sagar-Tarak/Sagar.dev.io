@@ -196,6 +196,7 @@
   .projects [data-info] {
     position: absolute;
     bottom: 1.75rem;
+    max-width: calc(100vw - 2.5rem); /* keeps the side space on phones */
     opacity: 0;
     transition: opacity 300ms;
   }
