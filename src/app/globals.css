@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sea: #1b337a; /* the two site colors, also in water.ts and layout.tsx */
+  --foam: #eef1f7;
+  --hand: 0svh;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Each section picks a tone; the Tailwind colors (paper, ink, muted-ink, rule) follow it. */
+.tone-dark {
+  --color-paper: var(--sea);
+  --color-ink: var(--foam);
+  --color-muted: color-mix(in srgb, var(--foam) 72%, var(--sea));
+  --color-rule: color-mix(in srgb, var(--foam) 22%, var(--sea));
+}
+.tone-light {
+  --color-paper: var(--foam);
+  --color-ink: var(--sea);
+  --color-muted: color-mix(in srgb, var(--sea) 72%, var(--foam));
+  --color-rule: color-mix(in srgb, var(--sea) 16%, var(--foam));
+}
+
+@layer base {
+  html {
+    background: var(--sea);
+  }
+  body {
+    overflow-x: clip;
+    letter-spacing: -0.012em;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+  .display {
+    font-size: clamp(2.75rem, 7.5vw, 7.5rem);
+    line-height: 0.95;
+  }
+  .title {
+    font-size: clamp(1.875rem, 3.4vw, 3.5rem);
+    line-height: 1.05;
+  }
+  /* Underline leaves to the right and comes back from the left */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-block: 0.12em;
+  }
+  .link:hover {
+    animation: underline 700ms var(--ease);
+  }
+
+  .floating-nav {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 20;
+    padding: 0.25rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    transform: translate(-50%, -200%);
+    visibility: hidden;
+    transition: transform 500ms var(--ease), visibility 500ms;
+  }
+  .floating-nav[data-visible="true"] {
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
+
+  .hero-pin {
+    position: relative;
+    height: 100svh;
+    min-height: 32rem;
+    overflow: clip;
+  }
+  .hero-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .hero-name {
+    align-self: center;
+    font-size: min(27.5vw, 43svh);
+    font-weight: 500;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    margin-left: -0.04em;
+  }
+  .hero-word {
+    display: block;
+    overflow: clip;
+    padding-block: 0.04em;
+  }
+  .hero-word:last-child {
+    text-align: right;
+  }
+  .hero-word > span {
+    display: inline-block;
+  }
+  .dot {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.05em;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+
+  /* Room for descenders inside the SplitText line masks */
+  .line-mask {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* The projects are pinned under the hero for --hand of scroll while the star opens onto them */
+  :root {
+    --hand: 62svh;
+  }
+  .sea {
+    height: 178svh;
+  }
+  .work {
+    margin-top: calc(-100svh - var(--hand));
+  }
+  .hero-pin {
+    position: sticky;
+    top: 0;
+  }
+  /* The canvas draws the name; the real heading only shows if that never starts */
+  .hero-name {
+    opacity: 0;
+    animation: appear 400ms 5s forwards;
+  }
+}
+
+/* Projects: a plain list, or names sailing on the sea when motion is on */
+.projects li {
+  padding-block: 2.5rem;
+}
+.projects h3 {
+  font-size: 9.2vw;
+  line-height: 0.74; /* the height of a capital, so the bottom edge is the baseline */
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.projects [data-info] {
+  margin-top: max(1.25rem, 3.4vw); /* clears the tail of a y */
+}
+.projects :is([data-sea], [data-sun], [data-index]) {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .projects {
+    height: calc(var(--steps) * 100svh + 140svh + var(--hand));
+  }
+  .projects [data-pin] {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .projects li {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .projects:not(.sail) li + li {
+    visibility: hidden;
+  }
+  /* The sea is at 60%, the letters sit a little below its surface */
+  .projects h3 {
+    position: absolute;
+    bottom: calc(40svh - 0.09em);
+    pointer-events: auto;
+  }
+  .projects [data-info] {
+    position: absolute;
+    bottom: 1.75rem;
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  .projects li[data-active="true"] [data-info] {
+    opacity: 1;
+  }
+  .projects [data-sea] {
+    display: block;
+    position: absolute;
+    inset: 0;
+    clip-path: inset(60% 0 0);
+  }
+  .projects [data-sun] {
+    --size: min(24svh, 30vw);
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 15svh;
+    right: 9vw;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+  }
+  @media (min-width: 1024px) {
+    .projects h3 {
+      bottom: calc(40svh - 0.15em);
+    }
+    .projects [data-info] {
+      bottom: 2.25rem;
+    }
+    .projects [data-index] {
+      display: block;
+      position: absolute;
+      right: 3rem;
+      bottom: 2.25rem;
+    }
+  }
+}
+
+/* Stack and contact: the canvas draws the floating line and the star */
+.wet :is([data-float], .dot) {
+  opacity: 0;
+}
+
+/* Experience: plain screens one after another, or stacked under a rising waterline when motion is on */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .places {
+    height: 380svh;
+  }
+  .places [data-pin] {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .places li {
+    position: absolute;
+    inset: 0;
+  }
+  .places li + li {
+    visibility: hidden;
+  }
+}
+.tide .dot {
+  opacity: 0;
+}
+.tide [data-star] {
+  display: block;
+  background: var(--color-ink);
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+@keyframes underline {
+  0% { background-position: 100% 100%; background-size: 100% 1px; }
+  45% { background-position: 100% 100%; background-size: 0 1px; }
+  46% { background-position: 0 100%; background-size: 0 1px; }
+  100% { background-position: 0 100%; background-size: 100% 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
