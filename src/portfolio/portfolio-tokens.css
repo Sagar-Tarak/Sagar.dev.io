@@ -1,0 +1,36 @@
+/* Hallmark · Studio palette and layout tokens */
+:root {
+  color-scheme: light;
+  --paper: oklch(96% 0.006 85);
+  --panel: oklch(92% 0.009 85);
+  --ink: oklch(19% 0.014 60);
+  --muted: oklch(43% 0.021 65);
+  --rule: oklch(80% 0.023 75);
+  --accent: oklch(42% 0.17 262);
+  --backdrop: oklch(19% 0.014 60 / 0.65);
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-display: "Anton", Impact, var(--font-body);
+  --accent-fill: oklch(93% 0.21 120);
+  --accent-ink: oklch(18% 0.025 120);
+  --quick: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  --measure: 76rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --gap: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(3.75rem, 8vw, 7.5rem);
+  --dark-paper: oklch(17% 0.025 300);
+  --dark-panel: oklch(20% 0.03 300);
+  --dark-ink: oklch(96% 0.008 90);
+  --dark-muted: oklch(76% 0.012 270);
+  --dark-rule: oklch(32% 0.026 300);
+  --dark-accent: var(--accent-fill);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --paper: var(--dark-paper);
+  --panel: var(--dark-panel);
+  --ink: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --rule: var(--dark-rule);
+  --accent: var(--dark-accent);
+}

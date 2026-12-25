@@ -1,19 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
     <head>
         <meta charset="UTF-8" />
-        <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Sagar.jsx</title>
+        <meta name="description" content="Selected web projects and contact details for Sagar Tarak, a frontend and full-stack developer based in Bengaluru, India." />
+        <title>Sagar Tarak | Frontend &amp; Full-Stack Developer</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&family=Work+Sans:wght@200;300;400;500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600&amp;display=swap"
             rel="stylesheet"
         />
+        <script>
+            try {
+                if (localStorage.getItem("theme") === "light") {
+                    document.documentElement.classList.remove("dark");
+                }
+            } catch {}
+        </script>
     </head>
     <body>
         <div id="root"></div>
-        <script type="module" src="/src/main.jsx"></script>
+        <noscript>
+            <main>
+                <h1>Sagar Tarak</h1>
+                <p>Frontend and full-stack developer based in Bengaluru, India.</p>
+                <h2>Selected work</h2>
+                <ul>
+                    <li><a href="https://thirtysixstudiodev.netlify.app/">Thirty Six Studio</a></li>
+                    <li><a href="https://artisanvista.netlify.app/">Artisan Vista</a></li>
+                    <li><a href="https://spyltclone.netlify.app/">Spylt Clone</a></li>
+                    <li><a href="https://freqhausstudio.netlify.app/">Freqhaus Studio</a></li>
+                    <li><a href="https://timbus.netlify.app/">Nimbus Landing Page</a></li>
+                </ul>
+                <h2>Contact</h2>
+                <p><a href="mailto:sagartarak.dev@gmail.com">Email</a> | <a href="https://github.com/Sagar-Tarak">GitHub</a> | <a href="https://linkedin.com/in/sagar-tarak">LinkedIn</a></p>
+            </main>
+        </noscript>
+        <script type="module" src="/src/main.tsx"></script>
     </body>
 </html>
